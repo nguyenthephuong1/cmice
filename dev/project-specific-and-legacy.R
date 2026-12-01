@@ -1,21 +1,10 @@
-# dev/project-specific-and-legacy.R
-#
-# NOT part of the installed package (this whole dev/ directory is .Rbuildignore'd).
-# Preserved for provenance / reuse. Two kinds of content:
-#
-#   1. Project-specific convenience wrappers (mice.impute.cons_na1 / _na2) that
-#      hardcode the constraint sets used in the CMICE Japanese lung-cancer
-#      analysis. These are NOT general package API — the admissible-set
-#      constraints are dataset-specific — so they live here rather than in R/.
-#      To use them, source this file in the analysis project, or call
-#      mice.impute.cons_named() / mice.impute.cons() directly with the
-#      appropriate `exclude` / `constrain` argument.
-#
-#   2. The superseded dplyr-based implementation of mice.impute.cons(), kept
-#      for historical reference. The current engine (R/mice-impute-cons.R)
-#      replaced it to drop the tidyverse + mice:::augment dependencies.
+####### CMICE: project-specific wrappers and old code
+####### Phuong Nguyen
+####### Not installed with the package (dev/ is in .Rbuildignore)
 
-## ── 1. Project-specific constraint wrappers ──────────────────────────────────
+##### 1. Constraint wrappers used in the Japan lung-cancer analysis
+### Source this file in the analysis project, or call mice.impute.cons_named()
+### / mice.impute.cons() with the exclude / constrain argument
 
 ### Exclude categories {6, "NA2"} (CMICE Japan lung-cancer config A)
 mice.impute.cons_na1 <- function (y, ry, x, wy = NULL, nnet.maxit = 100,
@@ -40,9 +29,8 @@ mice.impute.cons_na2 <- function (y, ry, x, wy = NULL, nnet.maxit = 100,
 }
 
 
-## ── 2. Legacy dplyr-based implementation (superseded) ────────────────────────
-# Superseded by the dependency-free engine in R/mice-impute-cons.R.
-# Depended on dplyr (%>%, select, mutate) and the non-exported mice:::augment().
+##### 2. Old dplyr-based mice.impute.cons (replaced by R/mice-impute-cons.R)
+### Needed dplyr and the non-exported mice:::augment()
 #
 # mice.impute.cons <- function (y, ry, x, wy = NULL, nnet.maxit = 100,
 #                               nnet.trace = FALSE,

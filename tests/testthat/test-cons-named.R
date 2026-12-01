@@ -1,16 +1,8 @@
-# Unit tests for the named-category interface to CMICE.
-#
-# Verify that mice.impute.cons_named():
-#   1. Validates the exclude argument is character (not c(int, char) coercion)
-#   2. Errors clearly on unknown labels with a helpful message
-#   3. Excludes the named category from imputed values (no leakage)
-#   4. Preserves the standard mice.impute.* interface (length == sum(wy))
-#   5. Returns values that are all in levels(y) \ exclude
+####### Tests for mice.impute.cons_named() (named-category interface)
+####### Phuong Nguyen
 
 test_that("mice.impute.cons_named catches mixed integer/character exclude (R coerces to char)", {
-  # In R, c(3L, "D") coerces to c("3", "D"). Our validator correctly
-  # surfaces this as "label '3' not in levels(y)" -- which is the right
-  # behaviour: if you pass integer positions, they will not match factor labels.
+  # c(3L, "D") becomes c("3", "D"), so "3" is reported as an unknown label
   set.seed(1)
   y  <- factor(sample(c("A", "B", "C", "D"), 100, replace = TRUE))
   ry <- !is.na(y); ry[1:20] <- FALSE

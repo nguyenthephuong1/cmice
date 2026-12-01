@@ -1,18 +1,5 @@
-# Unit tests for the core (positional/global constraint) engine
-# mice.impute.cons(). The named-category interface (test-cons-named.R)
-# exercises this engine only indirectly via delegation; these tests target
-# its own branches directly:
-#
-#   1. Standard mice.impute.* contract: length == sum(wy); values in levels(y)
-#   2. wy defaults to !ry, and an explicit wy is respected
-#   3. Early return when there is nothing to impute (!any(wy))
-#   4. Global constraint masking: constrained categories never imputed
-#   5. Single observed class -> that class is imputed (unconstrained)
-#   6. Single observed class that IS constrained -> NA_character_
-#   7. All categories constrained (zero-row fallback) -> NA_character_
-#   8. Binary outcome path (predict() may return a probability vector)
-#   9. Single missing row (sum(wy) == 1) matrix-shape edge case
-#  10. Reproducibility under a fixed seed
+####### Tests for mice.impute.cons() (positional constraint interface)
+####### Phuong Nguyen
 
 test_that("mice.impute.cons respects the standard interface (length, levels)", {
   skip_if_not_installed("nnet")

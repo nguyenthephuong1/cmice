@@ -1,4 +1,4 @@
-# cmice — Constrained Multiple Imputation by Chained Equations
+# cmice: Constrained Multiple Imputation by Chained Equations
 
 [![R-CMD-check](https://github.com/nguyenthephuong1/cmice/actions/workflows/R-CMD-check.yml/badge.svg)](https://github.com/nguyenthephuong1/cmice/actions/workflows/R-CMD-check.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
