@@ -51,16 +51,15 @@ A character vector of imputed values for the missing entries
 Imputes missing categorical values under structural constraints by fitting a
 weighted multinomial model (\code{nnet::multinom}) on the observed and
 augmented data, then zeroing the predicted probability of every constrained
-(inadmissible) category before row-wise sampling. This is the low-level
-engine; for label-validated constraints use the recommended
-\code{\link{mice.impute.cons_named}} wrapper, which checks \code{exclude}
-against \code{levels(y)} before delegating here.
+(inadmissible) category before row-wise sampling.
+\code{\link{mice.impute.cons_named}} checks the labels against
+\code{levels(y)} before calling this function.
 }
 \details{
 Compatible with the standard \code{mice()} / \code{with()} / \code{pool()}
 pipeline: register it as a custom \code{method} for the column to impute.
 }
 \seealso{
-\code{\link{mice.impute.cons_named}} for the label-validated
+\code{\link{mice.impute.cons_named}} for the named-category
   interface.
 }

@@ -12,8 +12,7 @@
 
 
 
-### Internal data-augmentation helper (White, Daniel & Royston, CSDA 2010),
-### bundled here so the package does not depend on the non-exported mice:::augment().
+### Data augmentation (White, Daniel and Royston 2010), as in mice:::augment()
 .cmice_augment <- function(y, ry, x, wy, maxcat = 50) {
   icod <- sort(unique(unclass(y)))
   k <- length(icod)
@@ -50,10 +49,9 @@
 #' Imputes missing categorical values under structural constraints by fitting a
 #' weighted multinomial model (\code{nnet::multinom}) on the observed and
 #' augmented data, then zeroing the predicted probability of every constrained
-#' (inadmissible) category before row-wise sampling. This is the low-level
-#' engine; for label-validated constraints use the recommended
-#' \code{\link{mice.impute.cons_named}} wrapper, which checks \code{exclude}
-#' against \code{levels(y)} before delegating here.
+#' (inadmissible) category before row-wise sampling.
+#' \code{\link{mice.impute.cons_named}} checks the labels against
+#' \code{levels(y)} before calling this function.
 #'
 #' Compatible with the standard \code{mice()} / \code{with()} / \code{pool()}
 #' pipeline: register it as a custom \code{method} for the column to impute.
@@ -79,7 +77,7 @@
 #'   (length \code{sum(wy)}). Returns \code{NA_character_} for rows where the
 #'   constraint set leaves no admissible category.
 #'
-#' @seealso \code{\link{mice.impute.cons_named}} for the label-validated
+#' @seealso \code{\link{mice.impute.cons_named}} for the named-category
 #'   interface.
 #'
 #' @importFrom nnet multinom
@@ -91,22 +89,19 @@ mice.impute.cons <- function(y, ry, x, wy = NULL,
                              constrain = NULL,
                              nnet.MaxNWts = 1500,
                              ...) {
-  # --- Safety checks ---
+  ### Checks
   if (is.null(wy)) wy <- !ry
   if (!any(wy)) return(y[wy]) # nothing to impute
   
-  # Ensure y is character/factor-like
   y_chr <- as.character(y)
   
-  # Ensure constrain is character vector (match y levels by label)
   if (!is.null(constrain)) constrain <- as.character(constrain)
   
-  # Load required dependency (do not install)
   if (!requireNamespace("nnet", quietly = TRUE)) {
     stop("Package 'nnet' is required for mice.impute.cons().")
   }
   
-  # Data augmentation via the bundled helper (avoids the non-exported mice:::augment()).
+  ### Augment the data
   aug <- .cmice_augment(y_chr, ry, as.matrix(x), wy)
   
   x   <- aug$x
@@ -115,27 +110,23 @@ mice.impute.cons <- function(y, ry, x, wy = NULL,
   wy  <- aug$wy
   w   <- aug$w
   
-  # Define outcome levels from observed data (but keep stable ordering)
+  ### Outcome levels from the observed data
   y_obs <- y_c[ry]
   lev_all <- sort(unique(y_obs))
   
-  # If observed data has only one class, impute that class (unless constrained)
+  ### One observed class only
   if (length(lev_all) == 1L) {
     if (!is.null(constrain) && lev_all %in% constrain) {
-      # No valid class to impute; return NA to make failure explicit
       return(rep(NA_character_, sum(wy)))
     }
     return(rep(lev_all, sum(wy)))
   }
   
-  # Build modeling data frame
+  ### Multinomial model on the observed rows
   xy <- data.frame(y = factor(y_c, levels = lev_all), x, check.names = FALSE)
   
-  # If no predictors, add intercept
   if (ncol(x) == 0L) xy$int <- 1
   
-  # Fit multinomial on observed rows
-  # Use y ~ . (all predictors in xy except y)
   fit <- nnet::multinom(
     y ~ .,
     data    = xy[ry, , drop = FALSE],
@@ -146,33 +137,28 @@ mice.impute.cons <- function(y, ry, x, wy = NULL,
     ...
   )
   
-  # Predict class probabilities for missing rows
+  ### Predicted probabilities for the rows to impute
   post <- predict(fit, newdata = xy[wy, , drop = FALSE], type = "probs")
   
-  # Normalize shapes for edge cases
   if (sum(wy) == 1L) {
     post <- matrix(post, nrow = 1L)
   }
   if (is.vector(post)) {
-    # Binary case may return vector of P(class2); reconstruct 2-column matrix
-    # Determine column names from model levels if possible
+    # binary outcome: predict() returns P(second class)
     if (length(lev_all) != 2L) {
       stop("Unexpected post vector with non-binary outcome.")
     }
     post <- cbind(1 - post, post)
     colnames(post) <- lev_all
   } else {
-    # Ensure columns aligned with lev_all
-    # predict(multinom) often returns columns named by levels(fit)
+    # align the columns with lev_all
     cn <- colnames(post)
     if (!is.null(cn)) {
-      # Build full probability matrix in lev_all order
       P <- matrix(0, nrow = nrow(post), ncol = length(lev_all))
       colnames(P) <- lev_all
       P[, intersect(lev_all, cn)] <- post[, intersect(lev_all, cn), drop = FALSE]
       post <- P
     } else {
-      # If no colnames, assume same order as lev_all
       if (ncol(post) != length(lev_all)) {
         stop("Predicted probability matrix has unexpected dimension.")
       }
@@ -180,13 +166,13 @@ mice.impute.cons <- function(y, ry, x, wy = NULL,
     }
   }
   
-  # Apply global constraints by zeroing disallowed categories
+  ### Zero the excluded categories and renormalise
   if (!is.null(constrain) && length(constrain) > 0) {
     bad <- intersect(colnames(post), constrain)
     if (length(bad) > 0) post[, bad] <- 0
   }
   
-  # Renormalize row-wise; if a row sums to 0, fallback to uniform over allowed
+  # rows left with no mass: uniform over the allowed categories
   rs <- rowSums(post)
   zero_rows <- which(rs <= 0)
   
@@ -205,7 +191,7 @@ mice.impute.cons <- function(y, ry, x, wy = NULL,
   
   post <- post / rs
   
-  # Sample categories row-wise
+  ### Draw one category per row
   draws <- apply(post, 1L, function(p) {
     sample(colnames(post), size = 1L, prob = p)
   })
@@ -213,10 +199,3 @@ mice.impute.cons <- function(y, ry, x, wy = NULL,
   as.character(draws)
 }
 
-
-
-
-
-# Project-specific constraint wrappers (mice.impute.cons_na1/_na2) and the
-# superseded dplyr-based implementation have been moved to
-# dev/project-specific-and-legacy.R (not part of the installed package).

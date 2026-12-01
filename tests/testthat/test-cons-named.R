@@ -1,7 +1,7 @@
 ####### Tests for mice.impute.cons_named() (named-category interface)
 ####### Phuong Nguyen
 
-test_that("mice.impute.cons_named catches mixed integer/character exclude (R coerces to char)", {
+test_that("integer mixed into exclude", {
   # c(3L, "D") becomes c("3", "D"), so "3" is reported as an unknown label
   set.seed(1)
   y  <- factor(sample(c("A", "B", "C", "D"), 100, replace = TRUE))
@@ -14,7 +14,7 @@ test_that("mice.impute.cons_named catches mixed integer/character exclude (R coe
   )
 })
 
-test_that("mice.impute.cons_named rejects truly non-character exclude (e.g., integer-only)", {
+test_that("integer exclude", {
   set.seed(1)
   y  <- factor(sample(c("A", "B", "C", "D"), 100, replace = TRUE))
   ry <- !is.na(y); ry[1:20] <- FALSE
@@ -26,7 +26,7 @@ test_that("mice.impute.cons_named rejects truly non-character exclude (e.g., int
   )
 })
 
-test_that("mice.impute.cons_named errors on unknown label", {
+test_that("unknown label", {
   set.seed(2)
   y  <- factor(sample(c("ADC", "SQC", "SMC"), 100, replace = TRUE))
   ry <- !is.na(y); ry[1:20] <- FALSE
@@ -38,7 +38,7 @@ test_that("mice.impute.cons_named errors on unknown label", {
   )
 })
 
-test_that("mice.impute.cons_named excludes named category (no leakage)", {
+test_that("excluded category is never drawn", {
   skip_if_not_installed("nnet")
   skip_if_not_installed("mice")
 
@@ -56,7 +56,7 @@ test_that("mice.impute.cons_named excludes named category (no leakage)", {
   expect_true(all(as.character(imp) %in% c("ADC", "SQC", "LAC")))
 })
 
-test_that("mice.impute.cons_named handles empty exclude (= unconstrained)", {
+test_that("empty exclude", {
   skip_if_not_installed("nnet")
   set.seed(4)
   n <- 150

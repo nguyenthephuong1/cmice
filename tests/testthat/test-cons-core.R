@@ -1,7 +1,7 @@
 ####### Tests for mice.impute.cons() (positional constraint interface)
 ####### Phuong Nguyen
 
-test_that("mice.impute.cons respects the standard interface (length, levels)", {
+test_that("length and levels", {
   skip_if_not_installed("nnet")
   set.seed(101)
   n  <- 200
@@ -17,7 +17,7 @@ test_that("mice.impute.cons respects the standard interface (length, levels)", {
   expect_true(all(imp %in% levels(y)))
 })
 
-test_that("mice.impute.cons defaults wy to !ry and honours explicit wy", {
+test_that("wy default and explicit wy", {
   skip_if_not_installed("nnet")
   set.seed(102)
   n  <- 150
@@ -25,28 +25,26 @@ test_that("mice.impute.cons defaults wy to !ry and honours explicit wy", {
   ry <- rep(TRUE, n); ry[1:30] <- FALSE
   x  <- matrix(rnorm(n * 2), ncol = 2)
 
-  # Default: imputes the 30 missing
   imp_default <- mice.impute.cons(y, ry, x, wy = NULL)
   expect_equal(length(imp_default), 30)
 
-  # Explicit wy targeting only the first 10 missing rows
   wy <- rep(FALSE, n); wy[1:10] <- TRUE
   imp_explicit <- mice.impute.cons(y, ry, x, wy = wy)
   expect_equal(length(imp_explicit), 10)
 })
 
-test_that("mice.impute.cons returns empty when there is nothing to impute", {
+test_that("nothing to impute", {
   set.seed(103)
   n  <- 50
   y  <- factor(sample(c("A", "B"), n, replace = TRUE))
   ry <- rep(TRUE, n)            # nothing missing
   x  <- matrix(rnorm(n * 2), ncol = 2)
 
-  imp <- mice.impute.cons(y, ry, x)   # wy <- !ry is all FALSE
+  imp <- mice.impute.cons(y, ry, x)
   expect_equal(length(imp), 0L)
 })
 
-test_that("mice.impute.cons masks globally constrained categories (no leakage)", {
+test_that("constrained categories are never drawn", {
   skip_if_not_installed("nnet")
   set.seed(104)
   n  <- 300
@@ -62,7 +60,7 @@ test_that("mice.impute.cons masks globally constrained categories (no leakage)",
   expect_true(all(imp %in% c("ADC", "SQC")))
 })
 
-test_that("mice.impute.cons imputes the only observed class when unconstrained", {
+test_that("one observed class", {
   set.seed(105)
   n  <- 60
   y  <- factor(rep("A", n), levels = c("A", "B", "C"))
@@ -75,7 +73,7 @@ test_that("mice.impute.cons imputes the only observed class when unconstrained",
   expect_true(all(imp == "A"))
 })
 
-test_that("mice.impute.cons returns NA when the only observed class is constrained", {
+test_that("one observed class, constrained", {
   set.seed(106)
   n  <- 60
   y  <- factor(rep("A", n), levels = c("A", "B", "C"))
@@ -88,7 +86,7 @@ test_that("mice.impute.cons returns NA when the only observed class is constrain
   expect_true(all(is.na(imp)))
 })
 
-test_that("mice.impute.cons returns NA when every category is constrained (zero-row fallback)", {
+test_that("all categories constrained", {
   skip_if_not_installed("nnet")
   set.seed(107)
   n  <- 120
@@ -102,7 +100,7 @@ test_that("mice.impute.cons returns NA when every category is constrained (zero-
   expect_true(all(is.na(imp)))
 })
 
-test_that("mice.impute.cons handles a binary outcome (predict() vector path)", {
+test_that("binary outcome", {
   skip_if_not_installed("nnet")
   set.seed(108)
   n  <- 200
@@ -115,7 +113,7 @@ test_that("mice.impute.cons handles a binary outcome (predict() vector path)", {
   expect_true(all(imp %in% c("no", "yes")))
 })
 
-test_that("mice.impute.cons handles a single missing row (sum(wy) == 1)", {
+test_that("single missing row", {
   skip_if_not_installed("nnet")
   set.seed(109)
   n  <- 120
@@ -129,7 +127,7 @@ test_that("mice.impute.cons handles a single missing row (sum(wy) == 1)", {
   expect_true(imp %in% levels(y))
 })
 
-test_that("mice.impute.cons is reproducible under a fixed seed", {
+test_that("same seed, same draws", {
   skip_if_not_installed("nnet")
   n  <- 200
   y  <- factor(sample(c("A", "B", "C", "D"), n, replace = TRUE),

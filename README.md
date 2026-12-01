@@ -16,10 +16,7 @@ remotes::install_github("nguyenthephuong1/cmice")
 
 ## Quick start
 
-> The example below uses the **mice** package (a suggested, not required,
-> dependency of cmice) for the imputation pipeline, and dplyr for the
-> illustrative data preparation. Install them first if needed:
-> `install.packages(c("mice", "dplyr"))`.
+The example needs the mice and dplyr packages.
 
 ```r
 library(mice)
@@ -38,8 +35,7 @@ df_imp <- df %>%
     hist2 = factor(hist2)
   )
 
-# 2. Define constrained imputation rules (named-category interface,
-#    recommended; emits a clear error if a label is misspelled).
+# 2. Constrained imputation methods (named-category interface)
 mice.impute.cons_na1 <- function(y, ry, x, wy = NULL, ...) {
   cmice::mice.impute.cons_named(y, ry, x, wy, exclude = c("SMC", "NA2"), ...)
 }
@@ -54,9 +50,9 @@ imp <- mice(df_imp,
             m = 20, maxit = 5, seed = 166)
 ```
 
-## Why named-category interface?
+## Named or positional constraints
 
-The legacy positional interface (`constrain = c(6, "NA2")`) silently coerces all elements to character via R's `c()` rules and fails silently if a positional index is wrong. The named interface validates labels against `levels(y)` at call time and raises an informative error on misspelling:
+The positional interface (`constrain = c(6, "NA2")`) gives no warning when an index is wrong. The named interface checks `exclude` against `levels(y)` and stops on a label it does not know:
 
 ```r
 mice.impute.cons_named(y, ry, x, exclude = c("SMc"))

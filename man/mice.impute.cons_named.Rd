@@ -42,8 +42,8 @@ A character vector of imputed values for the missing entries.
 \description{
 Imputes missing categorical values under structural constraints. The
 \code{exclude} argument names categories that are inadmissible and will
-receive zero predicted probability before sampling. This is the recommended
-interface; it validates labels against \code{levels(y)} at call time.
+receive zero predicted probability before sampling. Labels are checked
+against \code{levels(y)}.
 }
 \examples{
 \dontrun{
@@ -54,5 +54,5 @@ mice.impute.cons_no_smc <- function(y, ry, x, wy = NULL, ...) {
 }
 }
 \seealso{
-\code{\link{mice.impute.cons}} (legacy positional interface).
+\code{\link{mice.impute.cons}} (positional interface).
 }

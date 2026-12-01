@@ -2,8 +2,8 @@
 #'
 #' Imputes missing categorical values under structural constraints. The
 #' \code{exclude} argument names categories that are inadmissible and will
-#' receive zero predicted probability before sampling. This is the recommended
-#' interface; it validates labels against \code{levels(y)} at call time.
+#' receive zero predicted probability before sampling. Labels are checked
+#' against \code{levels(y)}.
 #'
 #' @param y A factor vector to impute. Must have \code{levels(y)} defined.
 #' @param ry Logical vector indicating observed (TRUE) vs missing (FALSE).
@@ -20,7 +20,7 @@
 #'
 #' @return A character vector of imputed values for the missing entries.
 #'
-#' @seealso \code{\link{mice.impute.cons}} (legacy positional interface).
+#' @seealso \code{\link{mice.impute.cons}} (positional interface).
 #'
 #' @examples
 #' \dontrun{
@@ -37,7 +37,7 @@ mice.impute.cons_named <- function(y, ry, x, wy = NULL,
                                    ...) {
   if (is.null(wy)) wy <- !ry
 
-  # --- Validate exclude argument ---
+  ### Check the labels
   if (!is.character(exclude)) {
     stop("`exclude` must be a character vector of category labels. ",
          "For positional/integer constraints use mice.impute.cons() instead.")
@@ -49,7 +49,6 @@ mice.impute.cons_named <- function(y, ry, x, wy = NULL,
          paste(shQuote(bad), collapse = ", "), ". ",
          "Available levels: ", paste(shQuote(lev), collapse = ", "), ".")
   }
-  # Forward to the legacy implementation with character constraint
   mice.impute.cons(y = y, ry = ry, x = x, wy = wy,
                    constrain = exclude,
                    nnet.maxit = nnet.maxit,
