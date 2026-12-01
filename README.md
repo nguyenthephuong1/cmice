@@ -1,7 +1,7 @@
 # cmice: Constrained Multiple Imputation by Chained Equations
 
 [![R-CMD-check](https://github.com/nguyenthephuong1/cmice/actions/workflows/R-CMD-check.yml/badge.svg)](https://github.com/nguyenthephuong1/cmice/actions/workflows/R-CMD-check.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24721201.svg)](https://doi.org/10.5281/zenodo.24721201)
 
 R implementation of **CMICE** (Constrained MICE), a generalisable modification to the Fully Conditional Specification (FCS) multiple imputation framework that enforces observation-specific structural constraints during the multinomial sampling step. Designed for cancer-registry histology imputation where nonspecific morphology codes (e.g., ICD-O-3 8010 "carcinoma, NOS"; 8046 "non-small-cell carcinoma") restrict the admissible specific subtypes by diagnostic classification rules.
 
@@ -66,7 +66,7 @@ If you use `cmice` in published work, please cite:
 
 > Nguyen, P. T. (2026). Constrained Multiple Imputation for Nonspecific Histological Type in Cancer Registry Data: Methods and Practical Guidance. *BMC Medical Research Methodology* (under review).
 
-The R package itself is archived at Zenodo: [10.5281/zenodo.XXXXXXX](https://doi.org/10.5281/zenodo.XXXXXXX) (placeholder; resolved DOI after first archived release).
+The R package itself is archived at Zenodo: [10.5281/zenodo.24721201](https://doi.org/10.5281/zenodo.24721201) (all versions). Version 1.0.0, used in the paper: [10.5281/zenodo.24721202](https://doi.org/10.5281/zenodo.24721202).
 
 ## License
 

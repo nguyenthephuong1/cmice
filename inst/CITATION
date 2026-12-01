@@ -20,6 +20,7 @@ bibentry(
   title   = "{cmice}: Constrained Multiple Imputation by Chained Equations",
   author  = person("Phuong The", "Nguyen"),
   year    = "2026",
-  note    = "R package version 1.0.0. Zenodo DOI: 10.5281/zenodo.XXXXXXX (resolved upon archival release)",
+  note    = "R package version 1.0.0",
+  doi     = "10.5281/zenodo.24721202",
   url     = "https://github.com/nguyenthephuong1/cmice"
 )
