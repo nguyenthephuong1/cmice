@@ -1,11 +1,11 @@
 {
   "title": "cmice: Constrained Multiple Imputation by Chained Equations for Structurally Constrained Categorical Data",
-  "description": "R implementation of CMICE (Constrained MICE), a generalisable modification to the FCS multiple imputation framework that enforces observation-specific structural constraints during the multinomial sampling step. Designed for cancer-registry histology imputation where nonspecific morphology codes (e.g., ICD-O-3 8010, 8046) restrict the admissible subtype set by diagnostic classification rules. Compatible with the standard mice() / with() / pool() pipeline. Companion code for: Nguyen P. Constrained Multiple Imputation for Nonspecific Histological Type in Cancer Registries Data: Methods and Practical Guidance. Statistics in Medicine, 2026 (under review).",
+  "description": "R implementation of CMICE (Constrained MICE), a generalisable modification to the FCS multiple imputation framework that enforces observation-specific structural constraints during the multinomial sampling step. Designed for cancer-registry histology imputation where nonspecific morphology codes (e.g., ICD-O-3 8010, 8046) restrict the admissible subtype set by diagnostic classification rules. Compatible with the standard mice() / with() / pool() pipeline. Companion code for: Nguyen P. Constrained Multiple Imputation for Nonspecific Histological Type in Cancer Registry Data: Methods and Practical Guidance. BMC Medical Research Methodology, 2026 (under review).",
   "creators": [
     {
       "name": "Nguyen, Phuong The",
       "affiliation": "Hitotsubashi Institute for Advanced Study (HIAS), Hitotsubashi University, Tokyo, Japan",
-      "orcid": "0000-0000-0000-0000"
+      "orcid": "0000-0002-5093-9767"
     }
   ],
   "keywords": [

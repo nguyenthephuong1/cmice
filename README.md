@@ -68,7 +68,7 @@ mice.impute.cons_named(y, ry, x, exclude = c("SMc"))
 
 If you use `cmice` in published work, please cite:
 
-> Nguyen, P. T. (2026). Constrained Multiple Imputation for Nonspecific Histological Type in Cancer Registries Data: Methods and Practical Guidance. *Statistics in Medicine* (under review).
+> Nguyen, P. T. (2026). Constrained Multiple Imputation for Nonspecific Histological Type in Cancer Registry Data: Methods and Practical Guidance. *BMC Medical Research Methodology* (under review).
 
 The R package itself is archived at Zenodo: [10.5281/zenodo.XXXXXXX](https://doi.org/10.5281/zenodo.XXXXXXX) (placeholder; resolved DOI after first archived release).
 

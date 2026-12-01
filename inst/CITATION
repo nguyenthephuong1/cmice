@@ -2,16 +2,16 @@ citHeader("To cite the cmice R package in publications, please cite both the met
 
 bibentry(
   bibtype = "Article",
-  title   = "Constrained Multiple Imputation for Nonspecific Histological Type in Cancer Registries Data: Methods and Practical Guidance",
+  title   = "Constrained Multiple Imputation for Nonspecific Histological Type in Cancer Registry Data: Methods and Practical Guidance",
   author  = person("Phuong The", "Nguyen"),
-  journal = "Statistics in Medicine",
+  journal = "BMC Medical Research Methodology",
   year    = "2026",
   note    = "Under review",
   textVersion = paste(
     "Nguyen, P. T. (2026).",
-    "Constrained Multiple Imputation for Nonspecific Histological Type in Cancer Registries Data:",
+    "Constrained Multiple Imputation for Nonspecific Histological Type in Cancer Registry Data:",
     "Methods and Practical Guidance.",
-    "Statistics in Medicine (under review)."
+    "BMC Medical Research Methodology (under review)."
   )
 )
 

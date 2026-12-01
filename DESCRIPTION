@@ -14,7 +14,7 @@ Description: Implements Constrained MICE (CMICE), a generalisable modification
     registry histology imputation where nonspecific morphology codes restrict
     the admissible subtype set by diagnostic classification rules. Compatible
     with the standard mice() / with() / pool() pipeline. See Nguyen (2026)
-    Statistics in Medicine (under review) for the methodological details.
+    BMC Medical Research Methodology (under review) for the methodological details.
 License: MIT + file LICENSE
 URL: https://github.com/nguyenthephuong1/cmice
 BugReports: https://github.com/nguyenthephuong1/cmice/issues
